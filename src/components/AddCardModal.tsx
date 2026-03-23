@@ -1,9 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity,
-  FlatList, StyleSheet, Pressable,
+  FlatList, StyleSheet, Pressable, Modal, KeyboardAvoidingView, Platform,
 } from 'react-native';
-import Modal from 'react-native-modal';
 import { CsvCard } from '../types';
 import { cleanCardName } from '../utils/csv';
 import {
@@ -58,14 +57,17 @@ export default function AddCardModal({ visible, allCards, onClose, onAdd }: Prop
 
   return (
     <Modal
-      isVisible={visible}
-      onBackdropPress={handleClose}
-      onBackButtonPress={handleClose}
-      style={styles.modal}
-      backdropOpacity={0.75}
-      avoidKeyboard
+      visible={visible}
+      transparent
+      animationType="slide"
+      onRequestClose={handleClose}
     >
-      <View style={styles.sheet}>
+      <KeyboardAvoidingView
+        style={styles.modal}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <Pressable style={styles.backdrop} onPress={handleClose} />
+        <View style={styles.sheet}>
         <Text style={styles.title}>Add Card</Text>
 
         {/* Search */}
@@ -139,14 +141,19 @@ export default function AddCardModal({ visible, allCards, onClose, onAdd }: Prop
           </TouchableOpacity>
         </View>
       </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
   modal: {
+    flex: 1,
     justifyContent: 'flex-end',
-    margin: 0,
+  },
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.75)',
   },
   sheet: {
     backgroundColor: SURFACE_COLOR,

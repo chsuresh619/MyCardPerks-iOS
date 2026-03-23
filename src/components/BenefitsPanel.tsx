@@ -1,8 +1,8 @@
 import React from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
+  Modal, Pressable,
 } from 'react-native';
-import Modal from 'react-native-modal';
 import { WalletCard } from '../types';
 import { cleanCardName, isTrue, capitalize, formatFeeDisplay } from '../utils/csv';
 import {
@@ -62,12 +62,12 @@ export default function BenefitsPanel({ card, onClose }: Props) {
 
   return (
     <Modal
-      isVisible={!!card}
-      onBackdropPress={onClose}
-      onBackButtonPress={onClose}
-      style={styles.modal}
-      backdropOpacity={0.8}
+      visible={!!card}
+      transparent
+      animationType="slide"
+      onRequestClose={onClose}
     >
+      <Pressable style={styles.backdrop} onPress={onClose} />
       <View style={styles.panel}>
         {/* Header */}
         <View style={styles.header}>
@@ -174,7 +174,10 @@ const sectionStyles = StyleSheet.create({
 });
 
 const styles = StyleSheet.create({
-  modal: { justifyContent: 'flex-end', margin: 0 },
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.8)',
+  },
   panel: {
     backgroundColor: SURFACE_COLOR,
     borderTopLeftRadius: 24,
